@@ -143,6 +143,8 @@ To reuse the model in a new session:
 | `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
 | `TrainingArguments got an unexpected keyword argument 'group_by_length'` | Remove `group_by_length` from TrainingArguments (deprecated in newer transformers) |
 | `TrainingArguments got an unexpected keyword argument 'evaluation_strategy'` | Replace `evaluation_strategy` with `eval_strategy` (renamed in transformers 4.41+) |
+| `SFTTrainer got an unexpected keyword argument 'dataset_text_field'` | Use `SFTConfig` instead of `TrainingArguments` and pass `dataset_text_field`, `max_seq_length`, `packing` to SFTConfig. Remove them from SFTTrainer. |
+| `warmup_ratio is deprecated` | Replace `warmup_ratio` with `warmup_steps` (e.g. `warmup_steps=10`) |
 | `Out of memory` / `CUDA out of memory` | **Restart runtime** first to clear GPU. Then: set `per_device_train_batch_size=2` (or 1), `max_seq_length=512`, and run only the training cell. The notebook now includes `torch.cuda.empty_cache()` and `low_cpu_mem_usage=True` to help. |
 | `OpenAI API error` | Check API key, billing, and rate limits |
 | Slow training | Use A100 GPU if available; otherwise T4 is fine |
