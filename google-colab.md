@@ -142,7 +142,7 @@ To reuse the model in a new session:
 | `huggingface_hub`/`tokenizers` conflicting dependencies | Use unpinned install: `!pip install -q -U transformers accelerate peft bitsandbytes trl datasets` |
 | `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
 | `TrainingArguments got an unexpected keyword argument 'group_by_length'` | Remove `group_by_length` from TrainingArguments (deprecated in newer transformers) |
-| `Out of memory` | Reduce `per_device_train_batch_size` to 2, or `max_seq_length` to 512 |
+| `Out of memory` / `CUDA out of memory` | **Restart runtime** first to clear GPU. Then: set `per_device_train_batch_size=2` (or 1), `max_seq_length=512`, and run only the training cell. The notebook now includes `torch.cuda.empty_cache()` and `low_cpu_mem_usage=True` to help. |
 | `OpenAI API error` | Check API key, billing, and rate limits |
 | Slow training | Use A100 GPU if available; otherwise T4 is fine |
 | Poor output quality | Increase `number_of_examples` to 150–200 and re-run data generation |
