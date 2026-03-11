@@ -141,6 +141,7 @@ To reuse the model in a new session:
 | `pyarrow.lib.IpcReadOptions size changed` / binary incompatibility | Run `!pip install -q -U pyarrow`, then **restart runtime** before importing. Run install cell → Restart → run imports cell. |
 | `huggingface_hub`/`tokenizers` conflicting dependencies | Use unpinned install: `!pip install -q -U transformers accelerate peft bitsandbytes trl datasets` |
 | `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
+| `TrainingArguments got an unexpected keyword argument 'group_by_length'` | Remove `group_by_length` from TrainingArguments (deprecated in newer transformers) |
 | `Out of memory` | Reduce `per_device_train_batch_size` to 2, or `max_seq_length` to 512 |
 | `OpenAI API error` | Check API key, billing, and rate limits |
 | Slow training | Use A100 GPU if available; otherwise T4 is fine |
