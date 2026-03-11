@@ -75,8 +75,10 @@ number_of_examples = 100   # Start with 100; increase to 200+ for better quality
 Run the cell that installs:
 
 ```python
-!pip install -q accelerate==0.21.0 peft==0.4.0 bitsandbytes==0.40.2 transformers==4.31.0 trl==0.4.7
+!pip install -q -U transformers accelerate peft bitsandbytes trl datasets
 ```
+
+> **Note:** The notebook uses unpinned versions to avoid `huggingface_hub`/`tokenizers` dependency conflicts on Colab. If you see `ModuleNotFoundError: No module named 'datasets'`, ensure `datasets` is included in the install.
 
 ### Step 9: Define Hyperparameters (Optional)
 
@@ -135,6 +137,8 @@ To reuse the model in a new session:
 
 | Issue | Solution |
 |-------|----------|
+| `huggingface_hub`/`tokenizers` conflicting dependencies | Use unpinned install: `!pip install -q -U transformers accelerate peft bitsandbytes trl datasets` |
+| `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
 | `Out of memory` | Reduce `per_device_train_batch_size` to 2, or `max_seq_length` to 512 |
 | `OpenAI API error` | Check API key, billing, and rate limits |
 | Slow training | Use A100 GPU if available; otherwise T4 is fine |
