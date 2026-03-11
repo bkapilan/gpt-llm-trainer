@@ -72,13 +72,14 @@ number_of_examples = 100   # Start with 100; increase to 200+ for better quality
 
 ### Step 8: Install Training Dependencies
 
-Run the cell that installs:
+Run the install cell:
 
 ```python
+!pip install -q -U pyarrow
 !pip install -q -U transformers accelerate peft bitsandbytes trl datasets
 ```
 
-> **Note:** The notebook uses unpinned versions to avoid `huggingface_hub`/`tokenizers` dependency conflicts on Colab. If you see `ModuleNotFoundError: No module named 'datasets'`, ensure `datasets` is included in the install.
+**Important:** Restart the runtime (**Runtime → Restart session**) after the install, then run the imports cell. This avoids the `pyarrow.lib.IpcReadOptions size changed` binary incompatibility error.
 
 ### Step 9: Define Hyperparameters (Optional)
 
@@ -137,6 +138,7 @@ To reuse the model in a new session:
 
 | Issue | Solution |
 |-------|----------|
+| `pyarrow.lib.IpcReadOptions size changed` / binary incompatibility | Run `!pip install -q -U pyarrow`, then **restart runtime** before importing. Run install cell → Restart → run imports cell. |
 | `huggingface_hub`/`tokenizers` conflicting dependencies | Use unpinned install: `!pip install -q -U transformers accelerate peft bitsandbytes trl datasets` |
 | `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
 | `Out of memory` | Reduce `per_device_train_batch_size` to 2, or `max_seq_length` to 512 |
