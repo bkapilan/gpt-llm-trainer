@@ -138,7 +138,7 @@ To reuse the model in a new session:
 
 | Issue | Solution |
 |-------|----------|
-| `pyarrow.lib.IpcReadOptions size changed` / binary incompatibility | Run `!pip install -q -U pyarrow`, then **restart runtime** before importing. Run install cell → Restart → run imports cell. |
+| `pyarrow.lib.IpcReadOptions size changed` / binary incompatibility | Run install cell (`pip uninstall -y pyarrow` + reinstall), then **Runtime → Restart session**. Run imports cell only after restart. |
 | `huggingface_hub`/`tokenizers` conflicting dependencies | Use unpinned install: `!pip install -q -U transformers accelerate peft bitsandbytes trl datasets` |
 | `ModuleNotFoundError: No module named 'datasets'` | Add `datasets` to the pip install (see Step 8) |
 | `TrainingArguments got an unexpected keyword argument 'group_by_length'` | Remove `group_by_length` from TrainingArguments (deprecated in newer transformers) |
