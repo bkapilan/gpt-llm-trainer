@@ -149,6 +149,7 @@ To reuse the model in a new session:
 | `KeyError: 'completion'` | Remove `prompt` and `response` columns when mapping to `text` format: `remove_columns=['prompt', 'response']` in `.map()`. SFTTrainer detects prompt-completion format if both columns exist. |
 | `warmup_ratio is deprecated` | Replace `warmup_ratio` with `warmup_steps` (e.g. `warmup_steps=10`) |
 | `Out of memory` / `CUDA out of memory` | **Restart runtime** first to clear GPU. Then: set `per_device_train_batch_size=2` (or 1), `max_seq_length=512`, and run only the training cell. The notebook now includes `torch.cuda.empty_cache()` and `low_cpu_mem_usage=True` to help. |
+| OOM when merging/saving to Drive | The merge cell now clears GPU memory and loads the base model in 8-bit (not FP16) to fit on T4. If it still fails, save only the adapter: `trainer.model.save_pretrained(model_path)` (merge later on a machine with more RAM). |
 | `OpenAI API error` | Check API key, billing, and rate limits |
 | Slow training | Use A100 GPU if available; otherwise T4 is fine |
 | Poor output quality | Increase `number_of_examples` to 150–200 and re-run data generation |
